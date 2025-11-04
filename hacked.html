@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>!! He He He !!</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'VT323', monospace;
+            background: #000;
+            overflow: hidden;
+        }
+        #hacker-text-bg {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            color: #003300; font-size: 1.1rem;
+            word-wrap: break-word; z-index: 1;
+        }
+        .popup-window {
+            position: absolute; display: none;
+            width: 320px;
+            background-color: rgba(15, 25, 45, 0.8);
+            border: 2px solid; backdrop-filter: blur(4px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.7);
+            z-index: 10; animation: fadeIn 0.2s;
+        }
+        .title-bar { padding: 5px 10px; font-size: 1.1rem; color: white; font-weight: bold; }
+        .content { padding: 15px; font-size: 1.2rem; white-space: pre-wrap; }
+        .error { border-color: #ff0000; }
+        .error .title-bar { background-color: #ff0000; }
+        .error .content { color: #ff4444; }
+        .warning { border-color: #f1c40f; }
+        .warning .title-bar { background-color: #f1c40f; color: black; }
+        .warning .content { color: #f1c40f; }
+        .info { border-color: #00a2ff; }
+        .info .title-bar { background-color: #00a2ff; }
+        .info .content { color: #00ff00; }
+        #red-flash {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #ff0000; z-index: 50; display: none;
+            animation: flashBang 0.3s;
+        }
+        #final-hack-message {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 90%; display: none;
+            text-align: center; font-size: 10vw; color: #ff0000;
+            text-shadow: 0 0 30px #ff0000, 0 0 10px white; z-index: 100;
+            animation: pulse 1s infinite alternate;
+        }
+        #final-hack-message .signature {
+            display: block; font-size: 0.3em;
+            color: #ccc; margin-top: 10px;
+            letter-spacing: 2px; text-shadow: 0 0 5px #ccc;
+        }
+        #lesson-box {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%); width: 90%; max-width: 700px;
+            background-color: #002244; border: 2px solid #00a2ff;
+            color: #fff; padding: 25px; font-size: 1.6rem; z-index: 101;
+            box-shadow: 0 0 20px rgba(0, 162, 255, 0.7); display: none;
+        }
+        @media (max-width: 768px) {
+            .popup-window { width: 260px; font-size: 0.9rem; }
+            .title-bar { font-size: 1rem; }
+            .content { font-size: 1.1rem; }
+            #final-hack-message { font-size: 16vw; }
+            #lesson-box { font-size: 1.2rem; padding: 15px; }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { from { text-shadow: 0 0 30px #ff0000, 0 0 10px white; } to { text-shadow: 0 0 10px #ff0000, 0 0 5px white; } }
+        @keyframes flashBang { 0%, 100% { opacity: 0; } 50% { opacity: 0.8; } }
+    </style>
+</head>
+<body>
+    <div id="hacker-text-bg"></div>
+    <div id="red-flash"></div>
+    <div id="final-hack-message">
+        YOU'VE BEEN HACKED
+        <span class="signature">by Cyb3r0op55</span>
+    </div>
+    <div id="lesson-box">
+        <strong>THE LESSON:</strong> Websites offering "free" items are traps designed to run malware on your device. Never trust them.
+    </div>
+
+    <script>
+        window.onload = function() {
+            const messages = [ { type: 'error', title: 'ACCESS DENIED', text: 'Error 0x80070005: Cannot write to memory.' }, { type: 'warning', title: 'SECURITY WARNING', text: 'Unsigned process attempting to access kernel.' }, { type: 'info', title: 'SYSTEM_PROCESS', text: 'Running script: /var/sys/exploit.js' }, { type: 'error', title: 'KERNEL_PANIC', text: 'FATAL: System integrity compromised. Halting CPU.' }, { type: 'info', title: 'NETWORK_LOG', text: 'Uploading data... (7.8MB/s)\nTarget: 192.158.1.38' }, { type: 'warning', title: 'DATA CORRUPTION', text: 'Unable to read file: /user/photos/IMG_0124.jpg' }, { type: 'error', title: 'DELETING FILES', text: 'rm -rf /user/documents/*' }, { type: 'info', title: 'ENCRYPTING...', text: 'Now encrypting local filesystem...\nBlock 512... OK\nBlock 513... OK' }, { type: 'warning', title: 'PRIVILEGE ESCALATION', text: 'Process `exploit.js` has gained root access.' }, { type: 'error', title: 'SVCHOST.EXE', text: 'Memory could not be "read".' }, { type: 'info', title: 'SSH_CONNECTION', text: 'Connection established to C&C server.'} ];
+            const isMobile = window.innerWidth <= 768;
+            const TOTAL_POPUPS = isMobile ? 15 : 60;
+            const POPUP_INTERVAL = isMobile ? 250 : 80;
+            const HACKER_TEXT_INTERVAL = 40;
+            let popupsCreated = 0;
+            const hackerTextBg = document.getElementById('hacker-text-bg');
+            let scrollInterval = null;
+            if (!isMobile) { scrollInterval = setInterval(() => { const line = document.createElement('div'); line.textContent = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15); hackerTextBg.appendChild(line); if (hackerTextBg.children.length > 50) { hackerTextBg.removeChild(hackerTextBg.firstChild); } }, HACKER_TEXT_INTERVAL); }
+
+            function createAndShowPopup() {
+                const messageData = messages[Math.floor(Math.random() * messages.length)];
+                const popup = document.createElement('div');
+                popup.className = `popup-window ${messageData.type}`;
+                
+                const popupWidth = isMobile ? 260 : 320;
+                const popupHeight = 200;
+                const screenWidth = window.innerWidth;
+                const screenHeight = window.innerHeight;
+                const maxTop = Math.max(0, screenHeight - popupHeight);
+                const maxLeft = Math.max(0, screenWidth - popupWidth);
+                const top = Math.random() * maxTop;
+                const left = Math.random() * maxLeft;
+                popup.style.top = `${top}px`;
+                popup.style.left = `${left}px`;
+
+                popup.innerHTML = `<div class="title-bar">${messageData.title}</div><div class="content">&gt; ${messageData.text.replace(/\n/g, '\n&gt; ')}</div>`;
+                document.body.appendChild(popup);
+                popup.style.display = 'block';
+            }
+            
+            const popupInterval = setInterval(() => {
+                if (popupsCreated >= TOTAL_POPUPS) {
+                    clearInterval(popupInterval); if (scrollInterval) { clearInterval(scrollInterval); }
+                    setTimeout(() => {
+                        const flash = document.getElementById('red-flash'); flash.style.display = 'block';
+                        setTimeout(() => { document.getElementById('final-hack-message').style.display = 'block'; }, 100);
+                        setTimeout(() => { flash.style.display = 'none'; }, 300);
+                    }, 500);
+                    setTimeout(() => { document.getElementById('lesson-box').style.display = 'block'; }, 3000);
+                    return;
+                }
+                createAndShowPopup();
+                popupsCreated++;
+            }, POPUP_INTERVAL);
+        };
+    </script>
+</body>
+</html>
